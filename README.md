@@ -1,22 +1,70 @@
 # Claude skills
 
-My personal skills for Claude Code. This folder is `~/.claude/skills`; Claude Code loads every skill in it.
+My personal skills for [Claude Code](https://code.claude.com/docs). Each folder is one skill: a `SKILL.md` Claude reads when a request matches its description, plus the references and scripts it points to.
 
-| Skill | What it does |
-|---|---|
-| [whimsical-frontend](whimsical-frontend/SKILL.md) | Animation, style and CSS techniques from Josh W. Comeau's tutorials: springy hovers, pushable buttons, sparkles, layered shadows, gradients, frosted glass, reduced motion and more. |
-| [pr-mechanism-page](pr-mechanism-page/SKILL.md) | A visual page that explains the mechanism a PR (or a stack of PRs) proposes, compares it with published references, and backs it with local simulations on synthetic data. Includes a reference library and sandbox scripts. |
+| Skill | What it does | Needs |
+|---|---|---|
+| [whimsical-frontend](whimsical-frontend/SKILL.md) | Animation, style and CSS techniques from Josh W. Comeau's tutorials: springy hovers, pushable buttons, sparkles, layered shadows, gradients, frosted glass, reduced motion and more. | nothing |
+| [pr-mechanism-page](pr-mechanism-page/SKILL.md) | A visual page that explains the mechanism a PR (or a stack of PRs) proposes, compares it with published references, and backs it with local simulations on synthetic data. Includes a reference library and sandbox scripts. | `git`, `gh`; Docker for SQL sandboxes; Python 3 for `power.py`; Chrome for screenshots |
 
 ## Install
 
-```sh
-git clone https://github.com/Sr-santi/claude-skills.git ~/.claude/skills
+### As a plugin (recommended)
+
+In Claude Code, install one or both:
+
+```
+/plugin install whimsical-frontend --marketplace Sr-santi/claude-skills
+/plugin install pr-mechanism-page --marketplace Sr-santi/claude-skills
 ```
 
-Or copy one skill folder into `~/.claude/skills/`.
+On Claude Code older than 2.1.275, add the marketplace first:
+
+```
+/plugin marketplace add Sr-santi/claude-skills
+/plugin install whimsical-frontend@sr-santi-skills
+```
+
+`/plugin marketplace update sr-santi-skills` pulls new versions. Plugin skills are namespaced, for example `/whimsical-frontend:whimsical-frontend`.
+
+### As plain skills
+
+Copy a skill folder into your personal skills directory:
+
+```sh
+git clone https://github.com/Sr-santi/claude-skills.git /tmp/claude-skills
+cp -R /tmp/claude-skills/whimsical-frontend ~/.claude/skills/
+```
+
+Or into `.claude/skills/` inside a project to share it with that repo. Restart Claude Code after adding skills.
+
+## Use
+
+Ask in your own words; the description in each `SKILL.md` decides when it loads. For example:
+
+- *"Make this button feel more alive, like Josh Comeau's site."* → `whimsical-frontend`
+- *"Make an artifact to understand what PR #42 changes, with before/after plots."* → `pr-mechanism-page`
+
+Or call one directly with `/whimsical-frontend` (`/whimsical-frontend:whimsical-frontend` when installed as a plugin).
+
+### pr-mechanism-page scripts
+
+Run from the skill folder; none of them touch a real service.
+
+| Script | Does |
+|---|---|
+| `scripts/sandbox_pg.sh up <file.sql ...>` / `sql` / `down` | Throwaway Postgres + pgvector with `--network none`; applies each migration twice to check it is idempotent. |
+| `python3 scripts/power.py --p0 0.85 --p1 0.75` | How many judged samples a comparison needs (Monte Carlo + Wilson interval), no data required. |
+| `scripts/screenshot.sh page.html out.png [width] [height]` | Headless Chrome screenshot of a page. Uses the macOS Chrome path; set `CHROME=/path/to/chrome` elsewhere. |
+
+## Develop
+
+This repo is my `~/.claude/skills` folder, so Claude Code loads every skill in it directly. Only skills whitelisted in `.gitignore` are published; others stay local. To publish a new skill:
+
+1. Add a `!/<name>/` line to `.gitignore`.
+2. Add a plugin entry for it in `.claude-plugin/marketplace.json` and a row above.
+3. Check with `claude plugin validate .`
 
 ## Credits
 
 `whimsical-frontend` is an unofficial study guide to the work of [Josh W. Comeau](https://www.joshwcomeau.com/). The ideas and values are his; each section links to the article it comes from. Read the originals, and see his courses [CSS for JavaScript Developers](https://css-for-js.dev/) and [Whimsical Animations](https://whimsy.joshwcomeau.com/). Not affiliated with or endorsed by him.
-
-Only skills whitelisted in `.gitignore` are published; other skills in this folder stay local.
