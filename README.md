@@ -68,3 +68,7 @@ This repo is my `~/.claude/skills` folder, so Claude Code loads every skill in i
 ## Credits
 
 `whimsical-frontend` is an unofficial study guide to the work of [Josh W. Comeau](https://www.joshwcomeau.com/). The ideas and values are his; each section links to the article it comes from. Read the originals, and see his courses [CSS for JavaScript Developers](https://css-for-js.dev/) and [Whimsical Animations](https://whimsy.joshwcomeau.com/). Not affiliated with or endorsed by him.
+
+## License
+
+[MIT](LICENSE). It covers the skills' own text and scripts; the articles and courses linked under Credits stay their authors'.

@@ -1,6 +1,8 @@
 {
   "name": "sr-santi-skills",
-  "owner": { "name": "Sr-santi" },
+  "owner": {
+    "name": "Sr-santi"
+  },
   "metadata": {
     "description": "Personal Claude Code skills: frontend craft and PR review pages",
     "version": "1.0.0"
@@ -11,14 +13,20 @@
       "description": "Josh W. Comeau's frontend craft: springy hovers, pushable buttons, sparkles, layered shadows, gradients, glass, reduced motion",
       "source": "./",
       "strict": false,
-      "skills": ["./whimsical-frontend"]
+      "skills": [
+        "./whimsical-frontend"
+      ],
+      "license": "MIT"
     },
     {
       "name": "pr-mechanism-page",
       "description": "A visual page explaining the mechanism a PR proposes, compared with published references and backed by local simulations",
       "source": "./",
       "strict": false,
-      "skills": ["./pr-mechanism-page"]
+      "skills": [
+        "./pr-mechanism-page"
+      ],
+      "license": "MIT"
     }
   ]
 }
