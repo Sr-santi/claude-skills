@@ -1,31 +1,65 @@
+# Modeled on d2's own docs/examples/canary-rollback.d2: every node on the root board,
+# steps only change values, small pad, fixed node size, title on top, status banner below.
 vars: {
   d2-config: {
-    layout-engine: elk
+    layout-engine: tala
     theme: 0
-    dark-theme: 200
-    sketch: false
-    animate-interval: 1500
-    animate-duration: 400
+    animate-interval: 4500ms
+    animate-duration: 600ms
+    pad: 24
   }
   icons: https://icons.terrastruct.com
 }
+style.fill: "#f7f9fc"
+
 classes: {
-  store: {shape: cylinder}
-  async: {style.animated: true; style.stroke-dash: 4}
+  node: {
+    width: 220
+    height: 100
+    style: {font-size: 18; bold: true; border-radius: 10; stroke-width: 2; fill: "#ffffff"}
+  }
 }
-direction: right
 
-title: "Upload to score (source: <repo or link>, <date>)" {near: top-center; shape: text}
+title: "Upload to score" {
+  shape: text
+  near: top-center
+  style: {font-size: 28; bold: true}
+}
+source: "source: <repo or link>, <date>" {
+  shape: text
+  near: bottom-right
+  style: {font-size: 14; italic: true}
+}
 
-user: Agent {shape: person}
-api: API {icon: ${icons}/dev/nodejs.svg}
-db: Postgres {class: store; icon: ${icons}/dev/postgresql.svg}
-user -> api: upload
+flow: "" {
+  grid-columns: 2
+  grid-gap: 90
+  style: {fill: transparent; stroke: transparent}
+  agent: Agent {class: node}
+  api: API {class: node; icon: ${icons}/dev/nodejs.svg}
+  db: Postgres {class: node; shape: cylinder; style.opacity: 0.35}
+  scorer: Scorer {class: node; icon: ${icons}/gcp/Products and services/AI and Machine Learning/Cloud Speech-to-Text.svg; style.opacity: 0.35}
+}
+flow.agent -> flow.api: upload
+flow.api -> flow.db: store {style.opacity: 0.35}
+flow.db -> flow.scorer: transcript {style.opacity: 0.35}
+
+status: "1 · Agent uploads a recording\nAPI accepts it" {
+  near: bottom-center
+  width: 520
+  height: 74
+  style: {font-size: 18; border-radius: 8; fill: "#e5f2e9"; stroke: "#87b69b"; font-color: "#22523b"}
+}
 
 steps: {
-  write: {api -> db: write}
+  store: {
+    status: "2 · API stores the recording\nPostgres holds the row"
+    (flow.api -> flow.db)[0].style: {opacity: 1; animated: true}
+    flow.db.style.opacity: 1
+  }
   score: {
-    llm: Scorer {icon: ${icons}/gcp/Products and services/AI and Machine Learning/Cloud Speech-to-Text.svg}
-    db -> llm: transcript {class: async}
+    status: "3 · Scorer reads the transcript\nand writes the score back"
+    (flow.db -> flow.scorer)[0].style: {opacity: 1; animated: true}
+    flow.scorer.style.opacity: 1
   }
 }
