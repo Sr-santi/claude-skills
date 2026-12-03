@@ -1,0 +1,31 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+    theme: 0
+    dark-theme: 200
+    sketch: false
+    animate-interval: 1500
+    animate-duration: 400
+  }
+  icons: https://icons.terrastruct.com
+}
+classes: {
+  store: {shape: cylinder}
+  async: {style.animated: true; style.stroke-dash: 4}
+}
+direction: right
+
+title: "Upload to score (source: <repo or link>, <date>)" {near: top-center; shape: text}
+
+user: Agent {shape: person}
+api: API {icon: ${icons}/dev/nodejs.svg}
+db: Postgres {class: store; icon: ${icons}/dev/postgresql.svg}
+user -> api: upload
+
+steps: {
+  write: {api -> db: write}
+  score: {
+    llm: Scorer {icon: ${icons}/gcp/Products and services/AI and Machine Learning/Cloud Speech-to-Text.svg}
+    db -> llm: transcript {class: async}
+  }
+}

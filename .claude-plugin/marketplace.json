@@ -4,7 +4,7 @@
     "name": "Sr-santi"
   },
   "metadata": {
-    "description": "Personal Claude Code skills: frontend craft and PR review pages",
+    "description": "Personal Claude Code skills: frontend craft, PR review pages and D2 diagrams",
     "version": "1.0.0"
   },
   "plugins": [
@@ -25,6 +25,16 @@
       "strict": false,
       "skills": [
         "./pr-mechanism-page"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "d2-diagrams",
+      "description": "Architecture diagrams, flows and short animated videos with D2 and its hosted icon library, to document our own systems and other people's work",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./d2-diagrams"
       ],
       "license": "MIT"
     }

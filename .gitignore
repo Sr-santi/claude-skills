@@ -6,5 +6,6 @@
 !/.claude-plugin/
 !/whimsical-frontend/
 !/pr-mechanism-page/
+!/d2-diagrams/
 /pr-mechanism-page/examples/
 /pr-mechanism-page/*.local.md
