@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{System}} capacity report</title>
+<meta name="claude:search" content="{{One paragraph: what the report covers and what it looks like, for search.}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf5);--mute:light-dark(#4a5266,#a3abc2);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d5dcf3,#262f4a);--cob:#1240e0;--cobt:light-dark(#1240e0,#7f9bff);--red:light-dark(#c8341a,#ff7a5c);--grn:light-dark(#18794a,#4cc38a);--amb:light-dark(#a86400,#e6a23c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:12px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 10px;max-width:70ch}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.strip{background:var(--cob);color:#fff}
+.strip p{color:#dfe6ff}
+.strip .sub{font-size:17px;margin-top:14px;max-width:62ch}
+.zone{background:var(--zone)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1px;background:rgba(255,255,255,.25);margin-top:26px;border:1px solid rgba(255,255,255,.25)}
+.kpi{background:var(--cob);padding:14px 16px}
+.kpi b{display:block;font:600 clamp(28px,3.4vw,38px)/1.05 "Space Grotesk",sans-serif;color:#fff}
+.kpi span{font-size:14px;color:#dfe6ff}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr));gap:28px;align-items:start}
+.conc{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.conc li{padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.conc b{color:var(--cobt)}
+.eqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:14px}
+.eq{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--bg)}
+.eq .tex{overflow-x:auto;padding:4px 0;font-size:18px}
+.eq p{font-size:14px;color:var(--mute);margin:8px 0 0}
+table.terms{font-size:13.5px;margin-top:6px}table.terms td{padding:5px 8px 5px 0}table.terms td:first-child{white-space:nowrap;width:1%;font-size:15px}table.terms td:last-child{color:var(--mute);white-space:nowrap;width:1%}
+@media(max-width:600px){table.terms td:last-child{white-space:normal}}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:12.5px;line-height:1.5;overflow-x:auto}
+ol.steps{margin:0;padding-left:22px}ol.steps li{margin:6px 0}
+a{color:var(--cobt)}
+figure{margin:0;border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--bg)}
+figcaption{font-size:15px;margin-bottom:6px}figcaption b{font-family:"Space Grotesk",sans-serif}
+.src{font-size:13px;color:var(--mute);margin-top:6px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin:4px 0}
+.leg i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+svg.ch{display:block;width:100%;height:auto;overflow:visible}
+svg.ch text{font:12px Inter,sans-serif;fill:var(--mute)}
+svg.ch text.ax{fill:var(--ink);font-weight:500}
+svg.ch text.lb{fill:var(--ink);font-weight:600}
+svg.ch .g{stroke:var(--line)}
+.dia{background:#fff;border-radius:8px;padding:10px;border:1px solid var(--line)}
+.dia img{display:block;width:100%;height:auto}
+.dias{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr));gap:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td code,p code,li code{font-size:13px;background:var(--zone);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.hi{background:light-dark(#dff3e8,#123524);color:var(--grn)}.me{background:light-dark(#fff1d6,#3a2a0c);color:var(--amb)}.lo{background:light-dark(#fde4de,#3d1810);color:var(--red)}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:22px}.nav a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:4px 8px;border-radius:4px;opacity:0;z-index:9}
+ul.tight{margin:0;padding-left:20px}ul.tight li{margin:3px 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+@media print{
+@page{size:A4;margin:12mm 12mm 14mm}
+:root{color-scheme:light}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{font-size:10.5pt;line-height:1.45}
+.band{padding:6mm 0}
+.nav,.tip{display:none}
+.grid2,.dias{display:block}.grid2>*+*,.dias>*+*{margin-top:5mm}
+.eqs{grid-template-columns:1fr;gap:4mm}
+.eq .tex{overflow:visible;font-size:15px}
+.scroll{overflow:visible}
+.eq,figure,.dia,.conc li,tr,pre,.kpi{break-inside:avoid}
+h2,h3{break-after:avoid}
+#model,#appendix-lean{break-before:page}
+.kpis{grid-template-columns:1fr 1fr}
+.band{padding:4mm 0}
+figure svg.ch{max-height:80mm}
+p{max-width:none}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band strip"><div class="in">
+<p style="font-size:14px;margin-bottom:10px">Engineering · {{System}} capacity · partial conclusions, {{date}} · {{status of the data}}</p>
+<h1>{{The main conclusion as one sentence}}</h1>
+<p class="sub">{{What we want (resources grow at most linearly with traffic; callers never wait forever) and what happens today, in plain words.}}</p>
+<div class="kpis">
+<div class="kpi"><b>{{in ÷ out}}</b><span>{{arrivals ÷ drain at the peak, both numbers and the date}}</span></div>
+<div class="kpi"><b>{{minutes}}</b><span>{{time for the queue to fill at that rate}}</span></div>
+<div class="kpi"><b>{{N*}}</b><span>{{best concurrency from the USL fit, and how many points it rests on}}</span></div>
+<div class="kpi"><b>{{used / limit}}</b><span>{{connections budgeted vs the database limit}}</span></div>
+</div>
+<nav class="nav"><a href="#conclusions">Conclusions</a><a href="#system">System</a><a href="#model">Model</a><a href="#plots">Plots</a><a href="#config">Configuration</a><a href="#method">Sources and method</a><a href="#appendix-lean">Appendix</a></nav>
+</div></header>
+
+<section class="band zone" id="conclusions"><div class="in grid2">
+<div>
+<h2>Partial conclusions</h2>
+<p style="font-size:14px;color:var(--mute)">{{Define every system name once for a reader without context: what a pod is, what the queue is, who sends what.}}</p>
+<ul class="conc">
+<li><b>{{Where the limit is.}}</b> {{The resource that saturates first, and the evidence.}}</li>
+<li><b>{{What happens past it.}}</b> {{Unbounded waits, feedback loops (retries, overflow paths).}}</li>
+<li><b>{{What makes cost grow linearly or slower.}}</b> {{Less work per unit, bounded waits, concurrency near the knee, spare capacity that grows as √load.}}</li>
+</ul>
+</div>
+<figure><figcaption><b>{{Resources as traffic grows.}}</b> {{What the curve shows.}}</figcaption><div class="leg" id="l3"></div><svg class="ch" id="p3"></svg><p class="src">{{Formula and inputs. Say "a model, not a forecast".}}</p></figure>
+</div></section>
+
+<section class="band" id="system"><div class="in">
+<h2>How one {{unit of traffic}} turns into {{resource}} work</h2>
+<p>{{Each path in one paragraph: requests per unit, statements per request, which pool, inline or queued, retries.}}</p>
+<div class="dia"><img src="pipeline.svg" alt="{{The diagram in one sentence, for screen readers.}}"></div>
+<div class="dias" style="margin-top:14px">
+<div class="dia"><img src="loop-today.svg" alt="{{control loop today}}"></div>
+<div class="dia"><img src="loop-proposed.svg" alt="{{control loop proposed}}"></div>
+</div>
+</div></section>
+
+<section class="band zone" id="model"><div class="in">
+<h2>The model in {{n}} equations</h2>
+<p>Standard queueing formulas applied to our numbers. Each lists its symbols with units, then says in one line what it means for us.</p>
+<div class="eqs">
+<div class="eq"><h3>1. How full a connection pool is</h3><div class="tex" data-tex="\rho \;=\; \frac{\sum_i \lambda_i\, h_i}{c}"></div>
+<table class="terms"><tr><td data-ti="\rho"></td><td>utilisation: share of the pool's connections busy on average</td><td>no unit (0 to 1 when stable)</td></tr>
+<tr><td data-ti="\lambda_i"></td><td>arrival rate of route <i>i</i></td><td>requests/s</td></tr>
+<tr><td data-ti="h_i"></td><td>time one request of route <i>i</i> holds a connection, summed over its transactions</td><td>s per request</td></tr>
+<tr><td data-ti="c"></td><td>connections in the pool</td><td>connections</td></tr></table>
+<p>Read: {{one sentence in our terms}}.</p></div>
+<!-- Long equations: split with \begin{gathered} … \\[6pt] … \end{gathered} so they never overflow the card. -->
+</div>
+</div></section>
+
+<section class="band" id="plots"><div class="in">
+<h2>What the curves say</h2>
+<div class="grid2">
+<figure><figcaption><b>Doing more at once can finish less.</b> {{Which worker, which day, what limited it.}}</figcaption><div class="leg" id="l1"></div><svg class="ch" id="p1"></svg><p class="src">{{Dots: measured (source, date). Curve: USL fitted with scripts/queueing.py usl.}}</p></figure>
+</div>
+</div></section>
+
+<section class="band zone" id="config"><div class="in">
+<h2>Proposed configuration</h2>
+<p>{{First the rows that cut work per unit, then the ones that decide overload behaviour. "Test" values need a trial first.}}</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Component</th><th>Today</th><th>Proposed</th><th>Effect</th><th>Certainty</th></tr></thead>
+<tbody>
+<tr><td>{{component}}</td><td>{{value, from config}}</td><td>{{value}}</td><td>{{effect}}</td><td><span class="tag hi">High</span></td></tr>
+<tr><td>{{component}}</td><td>{{value}}</td><td>{{value}}</td><td>{{effect}}</td><td><span class="tag me">Medium</span></td></tr>
+<tr><td>{{component}}</td><td>{{value}}</td><td>{{value}}</td><td>{{effect}}</td><td><span class="tag lo">Low: 2-point fit</span></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="method"><div class="in">
+<h2>Sources, method and accuracy</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Source</th><th>Used for</th><th>Sample</th><th>Accuracy</th></tr></thead>
+<tbody>
+<tr><td>{{logs (every line kept)}}</td><td>{{counts per hour}}</td><td>{{days, hours UTC}}</td><td><span class="tag hi">High</span> every line counted</td></tr>
+<tr><td>{{traces (sampled)}}</td><td>{{latency}}</td><td>{{sampling rule}}</td><td><span class="tag lo">Low</span> for levels</td></tr>
+<tr><td>{{deployment config, commit}}</td><td>{{pods, pools, limits}}</td><td>{{branch, date}}</td><td><span class="tag hi">High</span> read directly</td></tr>
+</tbody></table></div>
+<div class="grid2" style="margin-top:22px">
+<div><h3>Checks and simulations</h3><ul class="tight"><li>{{Each run: tool, parameters, what it showed, what it cannot show.}}</li></ul></div>
+<div><h3>Requested, to close the model</h3><ul class="tight"><li>{{Each missing number: what, which days, from where.}}</li></ul>
+<p class="src" style="margin-top:10px">All numbers are aggregates; no customer data. Times in UTC.</p></div>
+</div>
+</div></section>
+
+<section class="band zone" id="appendix-lean"><div class="in">
+<h2>Appendix A. How the relations were built in Lean</h2>
+<p>{{Why Lean: a statement compiles only with a complete proof, so it holds for every input. Units as natural numbers, relations as definitions, claims as theorems, production numbers as decide-checked examples. Say what it leaves out: randomness and contention.}}</p>
+<pre>{{key definitions and theorem statements from Capacity.lean}}</pre>
+</div></section>
+
+<section class="band" id="appendix-refs"><div class="in">
+<h2>Appendix B. References</h2>
+<ul class="tight">
+<li>Little, J. D. C. (1961). A proof for the queuing formula L = λW. <i>Operations Research</i> 9(3). <a href="https://doi.org/10.1287/opre.9.3.383">doi:10.1287/opre.9.3.383</a></li>
+<li>Harchol-Balter, M. <i>Performance Modeling and Design of Computer Systems</i> (2013), ch. 14 (M/M/c, Erlang C).</li>
+<li>Halfin, S. and Whitt, W. (1981). Heavy-traffic limits for queues with many exponential servers. <i>Operations Research</i> 29(3). <a href="https://doi.org/10.1287/opre.29.3.567">doi:10.1287/opre.29.3.567</a></li>
+<li>Gunther, N. J. Universal Scalability Law. <a href="http://www.perfdynamics.com/Manifesto/USLscalability.html">perfdynamics.com</a>; <i>Guerrilla Capacity Planning</i> (2007).</li>
+<li>Bronson, N. et al. (2021). Metastable Failures in Distributed Systems. HotOS '21. <a href="https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf">PDF</a></li>
+<li>Nichols, K. and Jacobson, V. (2012). Controlling Queue Delay (CoDel). <i>ACM Queue</i>. <a href="https://queue.acm.org/detail.cfm?id=2209336">queue.acm.org</a></li>
+</ul>
+</div></section>
+<div class="tip" id="tip"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+const tip = document.getElementById("tip");
+const show = (e, t) => { tip.textContent = t; tip.style.opacity = 1; tip.style.left = e.clientX + 12 + "px"; tip.style.top = e.clientY - 28 + "px"; };
+const hide = () => { tip.style.opacity = 0; };
+for (const el of document.querySelectorAll("[data-ti]")) {
+  try { katex.render(el.dataset.ti, el, { displayMode: false, throwOnError: false }); } catch (e) { el.textContent = el.dataset.ti; }
+}
+for (const el of document.querySelectorAll("[data-tex]")) {
+  try { katex.render(el.dataset.tex, el, { displayMode: true, throwOnError: false }); } catch (e) { el.textContent = el.dataset.tex; }
+}
+const NS = "http://www.w3.org/2000/svg";
+const mk = (n, a, p) => { const x = document.createElementNS(NS, n); for (const k in a) x.setAttribute(k, a[k]); p.appendChild(x); return x; };
+const rng = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
+const C = ["var(--red)", "var(--cobt)", "var(--grn)", "var(--amb)"], D = ["", "7 4", "2 3", "10 3 2 3"];
+function legend(id, items) { document.getElementById(id).innerHTML = items.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join(""); }
+function chart(id, o) {
+  const svg = document.getElementById(id);
+  const draw = () => {
+    svg.replaceChildren();
+    const W = Math.max(280, svg.clientWidth || 520), h = o.h || 280, L = 64, R = 14, T = 14, B = 46;
+    svg.setAttribute("viewBox", `0 0 ${W} ${h}`);
+    const X = (v) => L + (W - L - R) * (v - o.x0) / (o.x1 - o.x0), Yr = (v) => T + (h - T - B) * (1 - (v - o.y0) / (o.y1 - o.y0)), Y = (v) => Yr(Math.min(Math.max(v, o.y0), o.y1));
+    const cid = id + "c"; mk("rect", { x: L, y: T, width: W - L - R, height: h - T - B }, mk("clipPath", { id: cid }, svg));
+    for (const v of o.yt) { mk("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), class: "g" }, svg); mk("text", { x: L - 6, y: Y(v) + 4, "text-anchor": "end" }, svg).textContent = o.yf(v); }
+    for (const v of o.xt) mk("text", { x: X(v), y: h - B + 18, "text-anchor": "middle" }, svg).textContent = o.xf(v);
+    mk("text", { x: L + (W - L - R) / 2, y: h - 6, "text-anchor": "middle", class: "ax" }, svg).textContent = o.xl;
+    mk("text", { x: 0, y: 0, "text-anchor": "middle", class: "ax", transform: `translate(14 ${T + (h - T - B) / 2}) rotate(-90)` }, svg).textContent = o.yl;
+    for (const b of o.bands || []) { mk("rect", { x: L, width: W - L - R, y: Y(b.hi), height: Y(b.lo) - Y(b.hi), fill: "var(--zone)" }, svg); mk("text", { x: W - R - 4, y: Y(b.hi) - 4, "text-anchor": "end", class: "lb" }, svg).textContent = b.label; }
+    for (const r of o.hl || []) { mk("line", { x1: L, x2: W - R, y1: Y(r.y), y2: Y(r.y), stroke: "var(--mute)", "stroke-dasharray": "3 3" }, svg); mk("text", { x: W - R - 4, y: Y(r.y) - 5, "text-anchor": "end", class: "lb" }, svg).textContent = r.label; }
+    for (const r of o.vl || []) { mk("line", { x1: X(r.x), x2: X(r.x), y1: T, y2: h - B, stroke: "var(--mute)", "stroke-dasharray": "3 3" }, svg); mk("text", { x: X(r.x) + 5, y: T + 12, class: "lb" }, svg).textContent = r.label; }
+    const lines = o.s.filter((s) => !s.dots);
+    const cross = mk("line", { y1: T, y2: h - B, stroke: "var(--mute)", opacity: 0 }, svg);
+    const hit = mk("rect", { x: L, y: T, width: W - L - R, height: h - T - B, fill: "transparent" }, svg);
+    for (const s of lines) mk("path", { d: s.pts.map(([a, b], i) => (i ? "L" : "M") + X(a).toFixed(1) + "," + Yr(b).toFixed(1)).join(""), fill: "none", stroke: s.c, "stroke-width": 2.2, "stroke-dasharray": s.d || "", "clip-path": `url(#${cid})`, "pointer-events": "none" }, svg);
+    for (const s of o.s.filter((s) => s.dots)) for (const [a, b, lab] of s.pts) {
+      const c = mk("circle", { cx: X(a), cy: Y(b), r: 5, fill: s.c, stroke: "var(--bg)", "stroke-width": 2 }, svg);
+      if (lab) mk("text", { x: X(a) + 9, y: Y(b) + 4, class: "lb" }, svg).textContent = lab;
+      c.addEventListener("mousemove", (e) => show(e, `${s.n}: ${o.xf(a)} → ${o.yf(b)}`)); c.addEventListener("mouseleave", hide);
+    }
+    if (lines.length) {
+      hit.addEventListener("mousemove", (e) => { const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width, xv = o.x0 + (px - L) / (W - L - R) * (o.x1 - o.x0); cross.setAttribute("x1", px); cross.setAttribute("x2", px); cross.setAttribute("opacity", 1); show(e, o.xf(xv) + " · " + lines.map((s) => { const p = s.pts.reduce((m, q) => Math.abs(q[0] - xv) < Math.abs(m[0] - xv) ? q : m); return s.n + " " + o.yf(p[1]); }).join(" · ")); });
+      hit.addEventListener("mouseleave", () => { cross.setAttribute("opacity", 0); hide(); });
+    }
+  };
+  const ro = new ResizeObserver(draw); ro.observe(svg);
+}
+
+// ---- Example charts. Replace the inputs with measured numbers; put source and date in the figure's .src line.
+// USL through two measured points (scripts/queueing.py usl prints the same fit).
+const X1 = 240, N1 = 100, X2 = 200, N2 = 160, r = (X1 / X2) * (N2 / N1);
+const kap = (r - 1) / (N2 * (N2 - 1) - r * N1 * (N1 - 1)), lam = X1 * (1 + kap * N1 * (N1 - 1)) / N1, usl = (n) => lam * n / (1 + kap * n * (n - 1)), Nst = Math.round(Math.sqrt(1 / kap));
+legend("l1", [["USL fit", C[1]], ["no contention", "var(--mute)"], ["measured", C[0]]]);
+chart("p1", { x0: 0, x1: 250, y0: 0, y1: 600, xt: [0, 50, 100, 150, 200, 250], yt: [0, 150, 300, 450, 600], xf: (v) => String(Math.round(v)), yf: (v) => String(Math.round(v)), xl: "Jobs running at once (count)", yl: "Jobs finished (jobs/s)", vl: [{ x: Nst, label: "peak ≈ " + Nst }],
+  s: [{ n: "USL", c: C[1], pts: rng(1, 250, 125).map((n) => [n, usl(n)]) }, { n: "no contention", c: "var(--mute)", d: "4 4", pts: [[0, 0], [250, lam * 250]] }, { n: "measured", c: C[0], dots: true, pts: [[N1, X1, N1 + " jobs"], [N2, X2, N2 + " jobs"]] }] });
+// Square-root staffing: busy servers at m × today's traffic, for work per unit ÷1, ÷3, ÷10.
+const a0 = 100, need = (m, w) => { const a = a0 * m * w; return a + 1.5 * Math.sqrt(a); }, ms = rng(0, 10, 100);
+legend("l3", [["today's work per unit", C[0]], ["÷3", C[3]], ["÷10", C[2]]]);
+chart("p3", { x0: 0, x1: 10, y0: 0, y1: 400, xt: [0, 2, 4, 6, 8, 10], yt: [0, 100, 200, 300, 400], xf: (v) => v.toFixed(v % 1 ? 1 : 0) + "×", yf: (v) => String(Math.round(v)), xl: "Traffic (× today's peak)", yl: "Busy servers (count)", bands: [{ lo: 80, hi: 120, label: "saturated range observed" }],
+  s: [{ n: "today", c: C[0], pts: ms.map((m) => [m, need(m, 1)]) }, { n: "÷3", c: C[3], d: D[3], pts: ms.map((m) => [m, need(m, 1 / 3)]) }, { n: "÷10", c: C[2], d: D[2], pts: ms.map((m) => [m, need(m, 0.1)]) }] });
+}
+</script>
+</body>
+</html>

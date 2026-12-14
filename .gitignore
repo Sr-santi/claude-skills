@@ -7,5 +7,7 @@
 !/whimsical-frontend/
 !/pr-mechanism-page/
 !/d2-diagrams/
+!/capacity-model/
 /pr-mechanism-page/examples/
 /pr-mechanism-page/*.local.md
+/capacity-model/*.local.md

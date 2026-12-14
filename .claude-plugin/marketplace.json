@@ -4,7 +4,7 @@
     "name": "Sr-santi"
   },
   "metadata": {
-    "description": "Personal Claude Code skills: frontend craft, PR review pages and D2 diagrams",
+    "description": "Personal Claude Code skills: frontend craft, PR review pages, D2 diagrams and capacity models",
     "version": "1.0.0"
   },
   "plugins": [
@@ -35,6 +35,16 @@
       "strict": false,
       "skills": [
         "./d2-diagrams"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "capacity-model",
+      "description": "Model how a service scales under load: trace traffic into pools and queries, fit queueing models, prove invariants in Lean, simulate locally and publish an engineering report",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./capacity-model"
       ],
       "license": "MIT"
     }
