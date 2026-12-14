@@ -61,7 +61,7 @@ python3 -I scripts/queueing.py check                    # self-check
 Shape, not levels: a throwaway Postgres in Docker and `scripts/pool_sim.mjs` (N pods, each with its own postgres.js pool; a transaction admitted after its acquire deadline does no work).
 
 ```sh
-docker run -d --name capsim-pg -e POSTGRES_PASSWORD=sim -p 55432:5432 --cpus 1 --memory 512m postgres:16
+docker run -d --name capsim-pg -e POSTGRES_PASSWORD=sim -p 127.0.0.1:55432:5432 --cpus 1 --memory 512m postgres:16
 npm i postgres   # in a scratch folder
 node pool_sim.mjs pods=4 conns=2 holdMs=100 rate=56 seconds=20   # one JSON line: rho, timeouts/1k, p50/p95/p99
 ```

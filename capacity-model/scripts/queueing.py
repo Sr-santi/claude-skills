@@ -36,10 +36,9 @@ def usl(points):
 
 def erlang_c(c, a):
     if a >= c: return 1.0
-    s, t = 0.0, 1.0
-    for k in range(c): s += t; t *= a / (k + 1)
-    top = t / (1 - a / c)
-    return top / (s + top)
+    b = 1.0  # Erlang B by its recurrence: stays in [0, 1], so large pools don't overflow
+    for k in range(1, c + 1): b = a * b / (k + a * b)
+    return c * b / (c - a * (1 - b))
 
 
 def staff(a, beta=1.5): return a + beta * math.sqrt(a)
@@ -58,6 +57,7 @@ def check():
     assert abs(two["nstar"] - math.sqrt(1 / kap)) < 1e-6, two
     assert abs(erlang_c(1, 0.5) - 0.5) < 1e-12  # M/M/1: P(wait) = rho
     assert erlang_c(3, 3) == 1.0 and erlang_c(10, 5) < erlang_c(10, 8)
+    assert abs(erlang_c(2, 1) - 1 / 3) < 1e-12 and 0 < erlang_c(1000, 900) < 1  # M/M/2 at a=1; a large pool stays finite
     assert retry(1, 2) == 3 and retry(0) == 1 and shed(2) == 0.5 and shed(0.8) == 0
     assert abs(sample(1 / 11) - 0.5) < 1e-12  # 9.1% slow is half the kept spans at keep=0.1
     print("ok")

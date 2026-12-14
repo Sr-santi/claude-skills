@@ -58,12 +58,14 @@ def regime(rows, tail=0.25):
     return "converging", xs[-1]
 
 
-def sweep(p, top=80):
-    """Capacity per worker count: the limit (bottleneck moves) and the point past which more hurts."""
+def sweep(p):
+    """Capacity per worker count: the limit (bottleneck moves) and the point past which more hurts.
+    limit and best are None when the search ends first: output still rises at `top` workers."""
+    top = int(p.get("top", 80))
     caps = [(n, *capacity(n, p)) for n in range(1, top + 1)]  # (workers, rate, bottleneck)
-    limit = next((n for n, _, who in caps if who != "workers"), top)  # top: workers limit across the whole range
+    limit = next((n for n, _, who in caps if who != "workers"), None)
     best = max(caps, key=lambda c: c[1])[0]
-    return caps, limit, best
+    return caps, limit, (None if best == top else best)
 
 
 def demo(p):
@@ -72,7 +74,10 @@ def demo(p):
     caps, limit, best = sweep(p)
     print(f"regime {reg}, queue at the end {eq:.0f} (equilibrium if converging)")
     print(f"bottleneck at n_max={p['n_max']}: {who}, capacity {cap:.0f}/s")
-    print(f"limit: past {limit} workers the {caps[limit - 1][2]} limits output; best {best} workers ({caps[best - 1][1]:.0f}/s); more than that lowers it")
+    if limit is None: print(f"limit: none up to {len(caps)} workers, workers still limit output (raise top=)")
+    else: print(f"limit: past {limit} workers the {caps[limit - 1][2]} limits output")
+    if best is None: print(f"best: not found, output still rises at {len(caps)} workers (raise top=)")
+    else: print(f"best: {best} workers ({caps[best - 1][1]:.0f}/s); more than that lowers it")
     print(f"safety factor at the spike: capacity / peak demand = {cap / peak:.2f} (margin {cap / peak - 1:+.0%})")
     print(f"inertia: autoscaler lag {p['lag']} s; queue max {max(r[1] for r in rows):.0f}, workers max {max(r[2] for r in rows):.1f}")
 
@@ -85,6 +90,7 @@ def check():
     caps, limit, best = sweep(p)
     assert caps[limit - 1][2] == "shared resource" and best > limit and float(caps[-1][1]) < float(caps[best - 1][1])  # more workers can hurt
     assert abs(best * p["conns"] - math.sqrt(1 / p["kappa"])) < p["conns"]          # best concurrency = USL N*
+    assert sweep({**p, "kappa": 1e-6})[1:] == (None, None)                          # no limit inside the search: say so
     print("ok")
 
 
