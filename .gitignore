@@ -10,6 +10,8 @@
 !/capacity-model/
 !/system-thinking/
 !/decision-log/
+!/pr-review-post/
+/pr-review-post/*.local.md
 /decision-log/*.local.md
 /pr-mechanism-page/examples/
 /pr-mechanism-page/*.local.md

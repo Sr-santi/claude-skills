@@ -11,7 +11,7 @@ One page per batch: each change is a row with what it did (numbers, not adjectiv
 
 ## Build the page
 
-1. **List the items.** One per commit or per independent change. For each:
+1. **List the items that move the needle.** One per commit or per independent change. Keep a row only if deciding it changes something worth the user's attention: time saved (minutes per task, clicks, review rounds), failures or incidents avoided, cost, simpler operations, or an integration it unlocks. Say that gain in the row's first fact, with its number. A measured gain that turns out negligible (e.g. 0.35% of a shared load) is not a row: one line under "Not done" with the number. Housekeeping the user didn't ask about (branch names, scratch folders) stays out. For each row:
    - `pr` (required when the decision is about a PR): the repo and number it belongs to, e.g. `domu-ops #404`, plus `prUrl`. One decision about several PRs names all of them (`#404, #412`). The copied line carries it as `[repo #n]`.
    - `ref`: short sha, PR number or option letter; `where`: branch, `#PR`, `local (worktree)`.
    - `status`: `local` (not pushed), `pushed`, or `proposed` (not made yet).

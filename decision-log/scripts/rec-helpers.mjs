@@ -15,7 +15,7 @@ export async function caption(page, text) {
 		}
 		el.textContent = t
 		const d = document.querySelector('[role="dialog"]')
-		if (d) el.style.top = `${Math.max(8, d.getBoundingClientRect().top - 46)}px`
+		el.style.top = `${d ? Math.max(8, d.getBoundingClientRect().top - 46) : 8}px`
 	}, text)
 }
 
